@@ -1,0 +1,5 @@
+*.o
+*.a
+/tests/test_printf
+/tests/demo
+.DS_Store
