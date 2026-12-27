@@ -19,21 +19,36 @@ The Makefile produces the static library `libftprintf.a`.
 
 int main(void)
 {
-    ft_printf("Hello %s! %d\n", "world", 42);
-    return (0);
+    ft_printf("string: %s\n", "Hello, 42!");
+    ft_printf("signed: %d\n", -42);
+    ft_printf("unsigned: %u\n", 42u);
+    ft_printf("hex: %x\n", 42u);
+    ft_printf("HEX: %X\n", 42u);
+    ft_printf("progress: 100%%\n");
+    return 0;
 }
 ```
 
+Save as `demo.c`, then run:
+
 ```sh
-cc main.c libftprintf.a -I includes -o main
-./main
+cc -Wall -Wextra -Werror -I includes demo.c libftprintf.a -o demo
+./demo
 ```
 
-Expected output:
+Actual output (Apple Silicon macOS):
 
 ```text
-Hello world! 42
+string: Hello, 42!
+signed: -42
+unsigned: 42
+hex: 2a
+HEX: 2A
+progress: 100%
 ```
+
+> [!IMPORTANT]
+> This historical implementation passes `va_list` by value to its formatter. Testing on ARM64 revealed incorrect results when a format string contains multiple argument-consuming conversions. The example uses one conversion per call. The original implementation has not been modified.
 
 ## Supported conversions
 
