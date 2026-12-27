@@ -2,6 +2,11 @@
 
 <p align="center"><b><i>A compact reimplementation of printf in C using variadic arguments.</i></b></p>
 
+<p align="center"><img src="docs/assets/printf-tests.png" alt="Six passing regression cases and working variadic-format example" width="760"></p>
+
+*Actual regression output and multi-argument demonstration from [the ARM64 fix](https://github.com/riceset/ft_printf/pull/1). These fixes are in the open PR, not yet merged.*
+
+
 ## Build
 
 ```sh
