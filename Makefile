@@ -34,8 +34,17 @@ clean:
 	$(RM) $(OBJS)
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) $(NAME) tests/test_printf tests/demo
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
-.PHONY: all clean fclean re
+test: $(NAME)
+	$(CC) $(CFLAGS) tests/test_printf.c $(NAME) -o tests/test_printf
+	./tests/test_printf
+
+demo: $(NAME)
+	$(CC) $(CFLAGS) tests/demo.c $(NAME) -o tests/demo
+	./tests/demo
+
+.PHONY: all clean fclean re test demo
